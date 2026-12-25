@@ -17,7 +17,7 @@ Este archivo provee orientación a Claude Code (claude.ai/code) cuando trabaja c
 # Instalar en modo desarrollo
 pip install -e ".[dev]"
 
-# Ejecutar todos los tests (~1109 tests, ~30s)
+# Ejecutar todos los tests (~1128 tests, ~30s)
 pytest
 
 # Ejecutar por categoría
@@ -68,7 +68,7 @@ Pre-commit (<5s)    →    PR Review (2-5min)    →    Fin de Sprint (10-30min)
  (solo advierte)       (bloquea si crítico)        (análisis de tendencias)
 ```
 
-Los **tres agentes están implementados**, actualmente en v0.5.0: CodeGuard (10 checks), DesignReviewer (17 analyzers), ArchitectAnalyst (9 métricas). La integración IA es opt-in (infraestructura lista, wiring pendiente).
+Los **tres agentes están implementados**, actualmente en v0.5.1: CodeGuard (10 checks), DesignReviewer (17 analyzers), ArchitectAnalyst (9 métricas). La integración IA es opt-in (infraestructura lista, wiring pendiente).
 
 ### Estructura de Agentes
 

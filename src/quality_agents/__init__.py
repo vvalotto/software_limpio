@@ -7,7 +7,7 @@ Agentes:
     - ArchitectAnalyst: Sprint-end, análisis estratégico (10-30 minutos)
 """
 
-__version__ = "0.1.0"
+__version__ = "0.5.1"
 
 from .architectanalyst import ArchitectAnalyst
 from .codeguard import CodeGuard
