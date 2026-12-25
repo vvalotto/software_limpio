@@ -10,12 +10,18 @@ ignoran porque requieren resolución de contexto que va más allá del AST.
 
 Ticket: 2.1
 Fecha: 2026-03-01
+
+El directorio `src` no forma parte del nombre de un módulo: se quita tanto de la
+ruta del archivo como del import, para que `from src.pkg.mod import X` y
+`from pkg.mod import X` registren la misma dependencia (issue #77).
 """
 
 import ast
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional, Set
+
+_SRC_DIR = "src"
 
 
 @dataclass
@@ -148,7 +154,7 @@ class DependencyGraphBuilder:
         partes = list(relativa.parts)
 
         # Quitar el directorio 'src' si está como primer componente
-        if partes and partes[0] == "src":
+        if partes and partes[0] == _SRC_DIR:
             partes = partes[1:]
 
         if not partes:
@@ -166,6 +172,9 @@ class DependencyGraphBuilder:
     def _extract_imports(self, file_path: Path) -> Set[str]:
         """
         Extrae los módulos importados por un archivo (solo imports absolutos).
+
+        Los nombres se devuelven sin el prefijo `src.`, igual que los de
+        `_path_to_module`: `src.pkg.mod` → `pkg.mod`.
 
         Args:
             file_path: Ruta al archivo Python.
@@ -188,6 +197,10 @@ class DependencyGraphBuilder:
             elif isinstance(nodo, ast.ImportFrom):
                 # level == 0: import absoluto
                 if nodo.level == 0 and nodo.module:
-                    imports.add(nodo.module)
+                    if nodo.module == _SRC_DIR:
+                        # from src import pkg → el módulo importado es pkg
+                        imports.update(alias.name for alias in nodo.names)
+                    else:
+                        imports.add(nodo.module)
 
-        return imports
+        return {imp.removeprefix(f"{_SRC_DIR}.") for imp in imports}
