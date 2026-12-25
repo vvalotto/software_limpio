@@ -9,6 +9,14 @@ y este proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+### 🐛 ArchitectAnalyst
+
+#### Fix #77: dependencias internas ignoradas con imports `from src.<pkg>`
+
+`DependencyGraphBuilder` quitaba el prefijo `src` del nombre de los archivos pero no del de los imports. En los proyectos que importan desde la raíz del repositorio (`from src.pkg.mod import X`) no se registraba ninguna dependencia interna: Ca, Ce e I quedaban en 0, D en `1 - A` ("Zone of Pain" casi garantizada), y no se detectaban ciclos ni violaciones de capas. También afectaba a la cohesión relacional.
+
+**Al actualizar:** en esos proyectos cambian los valores de todas estas métricas y pueden aparecer hallazgos que antes no se veían. La comparación con snapshots anteriores no refleja un cambio del código.
+
 ---
 
 ## [0.5.0] - 2026-09-05
